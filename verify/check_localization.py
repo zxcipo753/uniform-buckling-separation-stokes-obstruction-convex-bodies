@@ -1,4 +1,11 @@
-"""Checks for the torus pair, packet synthesis, dyadic scales and trace arguments."""
+"""Local algebra and finite models for plates, packets and Riesz means.
+
+Exact: coupled Fourier-pair energy, dyadic rescaling and selected geometric
+sums. Numerical (50 digits): discrete Fourier grids, flat flux samples and
+one-period quadratures. Lattice ties, a matrix expansion and Riesz duality
+are finite examples, not proofs of limiting counts, graph synthesis,
+reverse Fatou, or infinite-dimensional trace-norm bounds.
+"""
 
 from itertools import product
 
@@ -60,7 +67,7 @@ def check_packet_frame():
         assert abs(integral) < mp.mpf("1e-45")
 
 
-def check_dyadic_bound():
+def check_dyadic_algebra():
     size, frequency, derivative, profile, laplacian = sp.symbols("b p d c l", positive=True)
     gradient = (derivative / size + sp.I * frequency * profile) / frequency
     second = (laplacian / size ** 2 + 2 * sp.I * frequency * derivative / size
@@ -103,8 +110,10 @@ def check_duality():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run without -O or PYTHONOPTIMIZE; checks require assertions.")
     check_plate()
     check_packet_frame()
-    check_dyadic_bound()
+    check_dyadic_algebra()
     check_duality()
-    print("PASS: coupled plate, orthant ties, packet frame, flux, dyadic trace algebra, Riesz duality")
+    print("PASS: pair and scaling algebra; sampled Fourier grids, lattices, matrix and spectra")

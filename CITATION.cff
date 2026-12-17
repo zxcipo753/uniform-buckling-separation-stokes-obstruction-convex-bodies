@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this manuscript or verification suite, please cite it as below."
 title: "Uniform Boundary-Order Separation for Clamped Buckling on Convex Bodies and a Thin-Body Obstruction for No-Slip Stokes"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-18"
 license: "MIT"
 authors:

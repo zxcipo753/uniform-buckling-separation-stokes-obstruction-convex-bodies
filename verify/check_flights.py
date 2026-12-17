@@ -1,4 +1,11 @@
-"""Exact and high-precision checks of the finite-flight construction."""
+"""Finite-flight algebra and examples, not a billiard or wave solver.
+
+Exact: contact flux and extension, Hermitian block, determinant recurrence
+and triangle algebra. Numerical (65 digits): six finite chains, an angular
+integral and one nonplanar polygon. Jacobians, shear and a tangent-line
+Hessian use exact sample data. Billiard recurrence, chain existence,
+variable-graph estimates and simultaneous positivity are not tested.
+"""
 
 import mpmath as mp
 import sympy as sp
@@ -47,7 +54,6 @@ def check_chain():
     first = sp.im(number * (previous + sp.I))
     second = sp.im(number * (previous + sp.I) * (current + sp.I))
     zero(second - (previous + current) * first + (1 + previous ** 2) * imag)
-    mp.mp.dps = 65
     for length in (2, 3, 4, 7, 12, 21):
         angles = [mp.pi * (1 + mp.mpf("0.17") * mp.sin(2 * index + 1))
                   for index in range(length + 1)]
@@ -128,8 +134,11 @@ def check_triangle_and_turning():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run without -O or PYTHONOPTIMIZE; checks require assertions.")
+    mp.mp.dps = 65
     check_flux_and_extension()
     check_chain()
     check_jacobians()
     check_triangle_and_turning()
-    print("PASS: flux, extension, complex determinants, long chains, Jacobians, triangles and turning")
+    print("PASS: contact, determinant and triangle algebra; sampled chains, frames and polygon")

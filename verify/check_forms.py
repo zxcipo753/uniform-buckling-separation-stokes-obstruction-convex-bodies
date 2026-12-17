@@ -1,4 +1,12 @@
-"""Pressure, inertia, periodic localization, projection and flat reflection tests."""
+"""Algebra for the index, plate, reflection and averaged comparisons.
+
+Exact: pressure energy signs, flat reflection equations, Fourier-mode
+factorization and dilation. Numerical (55 digits): phase integrals in
+tangential dimensions 1--9. Illustrations: finite inertia blocks, one
+partition and interval trial, sampled axis, projection and rotation identities,
+and polynomial no-slip box fields in dimensions 3--9. These do not prove
+compactness, shell coercivity, projection loss or spectral bounds.
+"""
 
 from itertools import combinations
 
@@ -121,19 +129,31 @@ def check_projection_and_curls():
         fourier = sp.symbols("z", real=True)
         zero(sp.integrate((1 - fourier ** 2) * dimension * fourier ** (dimension - 1),
                           (fourier, 0, 1)) * (1 + sp.Rational(dimension, 2)) - 1)
-    first, second, height = sp.symbols("x y z", real=True)
-    potential = first ** 2 * (1 - first) ** 2 * second ** 2 * (1 - second) ** 2
-    field = sp.Matrix([potential.diff(second), -potential.diff(first), 0]) * sp.sin(height)
-    coordinates = (first, second, height)
-    zero(sum(field[index].diff(axis) for index, axis in enumerate(coordinates)))
-    for axis, upper in zip(coordinates, (1, 1, sp.pi)):
-        assert field.subs(axis, 0) == field.subs(axis, upper) == sp.zeros(3, 1)
-    zero((field.diff(height, 2) + field).norm())
+
+
+def check_box_fields():
+    height = sp.symbols("y", real=True)
+    for dimension in range(3, 10):
+        base = sp.symbols(f"x0:{dimension - 1}", real=True)
+        potential = sp.prod(axis ** 2 * (1 - axis) ** 2 for axis in base)
+        field = sp.zeros(dimension, 1)
+        field[0] = potential.diff(base[1]) * sp.sin(height)
+        field[1] = -potential.diff(base[0]) * sp.sin(height)
+        assert field[0].subs(dict.fromkeys(base, sp.Rational(1, 3))).subs(height, sp.pi / 2) > 0
+        zero(sum(component.diff(axis) for component, axis in zip(field, (*base, height))))
+        for axis in base:
+            assert field.subs(axis, 0) == field.subs(axis, 1) == sp.zeros(dimension, 1)
+        assert field.subs(height, 0) == field.subs(height, sp.pi) == sp.zeros(dimension, 1)
+        for component in field:
+            zero(component.diff(height, 2) + component)
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run without -O or PYTHONOPTIMIZE; checks require assertions.")
     check_inertia()
     check_flat_reflection()
     check_periodic_shell()
     check_projection_and_curls()
-    print("PASS: inertia, pressure, flat reflection, phase, periodic shells, scaling, projections, slab")
+    check_box_fields()
+    print("PASS: form and reflection algebra; phase quadrature; finite models and no-slip fields")
