@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or verification suite, please cite it as below."
+title: "Uniform Boundary-Order Separation for Clamped Buckling on Convex Bodies and a Thin-Body Obstruction for No-Slip Stokes"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: "MIT"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+repository-code: "https://github.com/zxcipo753/uniform-buckling-separation-stokes-obstruction-convex-bodies"

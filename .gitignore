@@ -1,0 +1,5 @@
+source-and-verification.tar.gz
+*.log
+*.aux
+*.out
+__pycache__/

@@ -1,0 +1,1411 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Uniform Boundary-Order Separation for Clamped Buckling on Convex Bodies and a Thin-Body Obstruction for No-Slip Stokes}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 18, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an analytic proof of a uniform one-sided boundary-order counting
+gap between the scalar Dirichlet and clamped buckling problems on convex
+bodies. In higher dimension a fixed three-flight test need not be used:
+total turning, rather than a dimension-dependent angular average, supplies
+a finite chain. Returns to the same point with different momenta are
+allowed. For bounded transverse scales we use all the diverging axes at
+once and a strict mean-zero transverse gap. For no-slip Stokes we derive
+an exact relative index formula, including common eigenspaces. In
+dimensions at least three the analogous surface lower bound against
+$(d-1)$ scalar copies is false, even along sequences of unbounded Stokes
+index. We prove an order-sharp averaged comparison, strict separation of
+all eigenvalue sums, and a pointwise estimate for broad plates with a
+strictly active first band. The counterexample does not decide a weaker
+index-only conjecture.
+\end{abstract}
+
+\section{Statements and endpoints}
+Let $K$ be a nonempty bounded open convex subset of $\R^d$, $d\ge2$.
+Write $D(t),B(t),S(t)$ for the counts, with multiplicity, of
+\[
+ \lambda_j<t,\qquad \Lambda_j\le t,\qquad \sigma_j\le t,
+\]
+respectively. These are the eigenvalues of the Rayleigh quotients
+\[
+ \frac{\norm{\nabla f}^2}{\norm f^2}\ (H^1_0),\qquad
+ \frac{\norm{\Delta v}^2}{\norm{\nabla v}^2}\ (H^2_0),\qquad
+ \frac{\norm{\nabla u}^2}{\norm u^2}\ (u\in H^1_0(K;\C^d),\ \Div u=0).
+\]
+All norms without subscripts are $L^2$ norms. Write $P=\HH^{d-1}(\partial K)$,
+$V=|K|$, $L=\diam K$, $G=D-B$, and $G_s=(d-1)D-S$.
+
+\begin{theorem}\label{thm:main}
+There are positive constants $c_d,R_d,\beta_d$ and an integer $k_d$, depending
+only on $d$, such that $G(t)\ge0$ for all $t>0$ and
+\begin{equation}\label{eq:main}
+ G(t)\ge c_d P t^{(d-1)/2}\qquad(B(t)\ge1,\ L\sqrt t\ge R_d).
+\end{equation}
+In particular
+\[
+ \lambda_{k+\lceil \beta_d k^{(d-1)/d}\rceil}<\Lambda_k\qquad(k\ge k_d).
+\]
+The exponent cannot be increased. If $K$ lies in a slab of width $w$
+and $L/w\ge R_d/\pi$, then $\lambda_{k+1}<\Lambda_k$ for every $k\ge1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:slab}
+For $d=2$, $S=B$. For every fixed $d\ge3$ there are rectangular boxes
+and energies $t=\sigma_k$ with $k\to\infty$, $L\sqrt t\to\infty$ and
+\[
+ \frac{|G_s(t)|}{P t^{(d-1)/2}}\longrightarrow 0.
+\]
+The same is true with $dD-S$ in place of $G_s$. In fact the denominator
+can exceed any prescribed positive function of $k$ along such examples.
+\end{theorem}
+
+The second statement rules out a direct Stokes analogue of
+\eqref{eq:main} with $S(t)\ge1$ or $S(t)\ge k_d$, not a bound with an
+extra inradius hypothesis. Theorem~\ref{thm:mean} proves a sharp order
+for the integrated Stokes gap and gives a shifted index in each sufficiently
+large multiplicative window. The constants in the first theorem
+are non-effective. The two manuscripts of Wu and Peng \cite{wp,wp2}
+inspired the boundary test, graph synthesis and collapsing-body strategy;
+no assertion of either manuscript is used as a theorem. We include the
+planar argument as well. The proofs use no spectral remainder theorem,
+no conjecture on periodic orbits and no numerical hypothesis.
+
+\section{An index with the endpoints in the stated order}\label{sec:index}
+From now on dilate by $\sqrt t$ and use energy one, unless specified.
+Inner products are linear in the first slot. We recall the following
+inertia computation (compare \cite{Saf}).
+
+\begin{lemma}\label{lem:inertia}
+Let $a$ be a Hermitian form represented by identity minus a compact
+self-adjoint operator on a Hilbert space $X$, and $Y$ closed. Then
+\begin{equation}\label{eq:inertia}
+ \ind_-a-\ind_{\le0}(a|_Y)=
+ \ind_-(a|_{Y^{\perp_a}})-\dim(Y\cap\rad a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Remove the full radical by quotienting, using its orthogonal complement
+as model. The image of $Y$ is closed (only a finite-dimensional space
+is added before projection) and its nonpositive index drops by the
+displayed intersection dimension. In the quotient put $N=\rad(a|_Y)$,
+$m=\dim N$. The compression on $Y_0=Y\ominus N$ is boundedly invertible
+by compactness, so solving for the $Y_0$ component splits off $Y_0$
+$a$-orthogonally. In the remaining summand the pairing with $N$ has
+rank $m$, since no full radical remains. A basis of $N$ and dual partners
+span a block $\left(\begin{smallmatrix}0&I\\ I&C\end{smallmatrix}\right)$,
+of inertia $(m,m)$ by subtracting half the $C$ block. Its orthogonal
+complement there, together with $N$, is $Y^{\perp_a}$. The negative
+index of the block cancels the nullity on $Y$, giving the identity.
+\end{proof}
+
+Let $A=-\Delta_D$, $X=\mathcal D(A)$ with norm $\norm{Av}$, and
+$Y=H^2_0(K)$. The whole-space Fourier identity
+$\norm{D^2v}=\norm{\Delta v}$ on zero-extended clamped functions and
+Poincar\'e show closedness. Under $A:X\to L^2$, the form
+\[
+ a(v,z)=\ip{Av}{Az}-\ip{\nabla v}{\nabla z}
+\]
+is represented by $I-A^{-1}$. Its negative index is $D(1)$ and the
+nonpositive index on $Y$ is $B(1)$. The radical intersects $Y$ trivially:
+zero extension would give an $L^2$ Helmholtz solution on $\R^d$, with
+Fourier transform supported on the sphere. Testing against $C_c^\infty$
+and taking closure gives
+\[
+ A(Y^{\perp_a})=\{w\in L^2(K):(-\Delta-1)w=0\}.
+\]
+Thus $G(1)$ is exactly the positive index there of
+$Q(w)=\ip{w}{A^{-1}w}-\norm w^2$. For smooth entire waves, $A^{-1}w=w-H$,
+where $H$ is the harmonic extension of the trace. Green's formula and
+orthogonality of gradients give the useful realization
+\begin{equation}\label{eq:Q}
+ Q(w)=\Rea\int_{\partial K}\bar w\,\partial_\nu w\dd S-\norm{\nabla H}^2.
+\end{equation}
+At general energy the right side equals
+$t^2\ip{w}{A^{-1}w}-t\norm w^2$ when $-\Delta w=tw$.
+
+For completeness the index is unchanged on Herglotz waves. If $g\in L^2(K)$
+annihilates all plane waves, its zero extension has smooth Fourier
+transform vanishing on the sphere. Division by $|\xi|^2-1$ gives the
+transform of $v\in H^2(\R^d)$, by the bounded first derivatives near
+the sphere. Outside a large ball each spherical harmonic coefficient of
+$v$, multiplied by $r^{(d-1)/2}$, satisfies $U''+U=c r^{-2}U$ for
+a real constant $c$. A nonzero real solution has
+$(U,U')=\rho(\sin\theta,\cos\theta)$ with
+$\theta'=1-cr^{-2}\sin^2\theta$ and
+$(\log\rho)'=cr^{-2}\sin\theta\cos\theta$. It is not in $L^2(\dd r)$;
+apply this to real and imaginary parts. Hence $v$ vanishes there and by
+analytic continuation on the connected exterior of $\bar K$. Contractions
+toward an interior point followed by mollification approximate $v$ by
+test functions of $K$ in $H^2$. Therefore $g=(-\Delta-1)v$ annihilates
+every distributional $L^2$ solution. Finally plane waves are limits of
+angular averages over shrinking caps. Density preserves the index by
+approximating a basis of a finite positive space.
+
+\section{Finite flights, with no bound on their number}\label{sec:geometry}
+At a regular boundary point (unique support normal $\nu$), write $p$ for
+the tangential projection of a unit ray, $r=|\nu\cdot\omega|$,
+$\alpha=\arccos |p|$, $h=|p|/r=\cot\alpha$. Assume $0<\alpha<\pi/2$.
+A phase point is the pair $(q,p)$; the outgoing velocity is $p-r\nu$.
+A string of $N$ successive oriented straight flights has $N+1$ contacts
+$q_0,\ldots,q_N$, with the usual specular reflection at all inner
+contacts. Distinct phase points, not necessarily distinct positions,
+will suffice. Put $z_{-1}=z_N=0$ and
+\begin{equation}\label{eq:flight}
+ \mathcal L(z)=\sum_{i=0}^N\left[2\Rea(\ii z_{i-1}\bar z_i)
+               -h_i|z_{i-1}+z_i|^2\right],\qquad z\in\C^N.
+\end{equation}
+The diagonal of $-\mathcal L$ is $h_j+h_{j+1}$, the adjacent moduli
+are $\csc\alpha_i$. The leading determinants $D_0'=1$, $D_1'=h_0+h_1$
+satisfy
+\[
+ D'_j=(h_{j-1}+h_j)D'_{j-1}-(1+h_{j-1}^2)D'_{j-2},\qquad
+ D'_j=\frac{\sin(\alpha_0+\cdots+\alpha_j)}{\prod_{i=0}^j\sin\alpha_i}.
+\]
+The latter follows by sine addition. Stop at the first sum strictly
+above $\pi$. It is less than $3\pi/2$, so the determinant is negative
+and there exists a unit $z$ with $\mathcal L(z)>0$. For three flights
+the same sign holds at any four-angle sum above $\pi$.
+
+\begin{lemma}\label{lem:chain}
+Every compact convex body with interior in $\R^d$, $d\ge2$, admits
+such a finite string with distinct phase points and angle sum $>\pi$.
+So does $\R^m\times F$ for $m\ge1$ and a compact convex body $F$ with
+interior in $\R^n$, $n\ge1$. In the product the velocities can be taken
+with nonzero transverse and longitudinal components.
+\end{lemma}
+\begin{proof}
+For a bounded table, use the outgoing measure
+$|\omega\cdot\nu|\dd S\dd\omega=\dd S\dd p$ on the tangential unit
+balls. Boundary charts are locally Lipschitz and differentiable almost
+everywhere. For fixed $\omega$ both endpoints project onto the same
+interior projection on $\omega^\perp$ with Jacobian $|\omega\cdot\nu|$;
+projection boundary has zero measure. Thus flights preserve flux, as
+does orthogonal reflection. All finite iterates in either direction
+are regular and avoid normal and grazing incidence off a null set. The
+positive angle sums diverge almost everywhere by recurrence for the
+finite invariant measure on $\{\alpha>1/j\}$, $j\ge1$.
+
+In the product take one such transverse orbit (for an interval use the
+alternating orbit) and multiply its velocities by a fixed $b\in(0,1)$,
+adding a constant axial velocity of length $\sqrt{1-b^2}$. The new
+angles are $\arcsin(b\sin\alpha)\ge 2b\alpha/\pi$. The axial coordinate
+increases strictly in a fixed direction, so the assertion follows.
+
+Suppose now $d\ge3$. First consider the case that some regular pair
+$x,y$ has $y-x,\nu_x,\nu_y$ linearly independent. Its chord has open
+segment in the interior, since a boundary segment would give a common
+support. This condition persists on relatively open neighborhoods of
+the two points restricted to regular pairs: all support normals tend to
+the unique normal at a regular point by compactness. These pairs have
+positive flux measure, since for $e=(y-x)/|y-x|$ radial projection in
+the second variable gives density
+\begin{equation}\label{eq:pair}
+ \frac{|e\cdot\nu_x||e\cdot\nu_y|}{|y-x|^{d-1}}\dd S_x\dd S_y.
+\end{equation}
+Take a recurrent typical orbit there. If not periodic, all its phase
+points are distinct. If periodic, the preceding, chosen, and following
+directions span at least three dimensions by reflection. Its polygon
+has total turning strictly larger than $2\pi$.
+
+Here is an elementary justification of the last assertion. Join successive
+velocities by shorter great-circle arcs. Their lengths are $2\alpha_i$.
+If the spherical path has length $\le2\pi$, split it in half starting
+at a vertex $a$ and ending the first half at $b$. Every path point $v$
+satisfies $\dist(a,v)+\dist(v,b)\le\pi$ for spherical distances, hence
+$(a+b)\cdot v\ge0$. The vertices have a positive weighted sum equal to
+zero by closure of the polygon. This forces $b=-a$ (test $v=a$).
+Both halves are then minimizing semicircles. The projections of their
+vertices onto $a^\perp$ lie on two rays, which must be opposite by the
+same weighted sum, unless all projections vanish. This contradicts
+dimension at least three. Thus one least period gives distinct phases
+with sum $>\pi$.
+
+In the remaining case all regular normal lines are pairwise coplanar.
+The normals span $\R^d$: otherwise a nonzero constant vector $v$ tangent
+almost everywhere would contradict the divergence theorem applied to
+$(x\cdot v)v$. Take two nonparallel normal lines meeting at $o$ and
+spanning a plane. Any line of the family outside that plane must meet
+both at $o$ (it cannot be parallel to one and meet the other outside the
+plane). Such a line exists by spanning; every family line in the plane
+must also pass through $o$ by coplanarity with it. Consequently
+$|x-o|^2$ has zero chart gradient almost everywhere and is constant on
+the connected boundary. The body is a ball: every interior point lies
+inside that sphere and all rays from it must reach the sphere. In a
+diametral plane take a circular billiard with $\alpha/\pi$ irrational.
+This gives the required string.
+
+For $d=2$ we supply the short period-three argument below. Its conclusion
+implies that almost every periodic phase has least period $\ge4$.
+If no desired string exists, recurrence forces almost every phase to be
+periodic and each least period to have angle sum $\le\pi$. Its time
+average is at most $\pi/4$. But invariance and bounded convergence give
+the space mean $\int_0^1\arccos p\dd p=1$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Planar triangle exclusion]\label{lem:three}
+Regular planar three-periodic phases are flux-null.
+\end{lemma}
+\begin{proof}
+At almost every boundary point a convex graph has a second-order
+expansion and its slope has the corresponding relative differential
+among differentiability points. In one variable this follows from a.e.
+differentiability of its monotone one-sided derivative and integration.
+By invariance impose these properties at all three vertices. By
+\eqref{eq:pair} almost every surviving pair of first two vertices is a
+Lebesgue density pair in graph coordinates; use countably many charts
+off the diagonal. Recenter over the tangent lines, a locally bi-Lipschitz
+change. On the surviving pairs the third coordinate has a relative
+differential: reflection at vertex two does by the slope property, and
+for the next intersection $x_3=x_2+s e'$ transversality gives
+\[
+ (\nu_3\cdot e')\delta s=-\nu_3\cdot(\delta x_2+s\delta e')
+                  +o(|\delta X|+|\delta s|),
+\]
+where $X$ denotes the two coordinates. Continuity follows by trapping
+the exit between an interior point and a point beyond the support;
+the formula first gives $\delta s=O(|\delta X|)$ and then differentiability.
+
+The perimeter gradient in the three coordinates vanishes by reflection.
+Its relative differential at the triple is its Hessian $M$ computed
+from the quadratic expansions. Hence $M$ kills the two-dimensional
+graph of the differential of the third coordinate: approach along
+retained pairs in narrowing cones in each direction, using density.
+Thus $\operatorname{rank} M\le1$. With sides $a,b,c$ opposite vertices
+$1,2,3$, normal speeds $u_i$ and unit tangent oriented along each
+tangential velocity, the mixed entries are $u_i u_j/|x_i-x_j|$:
+differentiate distance to obtain $-(I-e e^T)/|x_i-x_j|$ between the
+tangents, whose projections perpendicular to the edge have opposite
+signs. The first diagonal is $u_1^2(1/b+1/c)-2u_1\kappa_1$, with
+curvature nonnegative on a circle. Equating it to $M_{13}M_{21}/M_{23}$
+and using $(b+c)^2-a^2=4bc\,u_1^2$ gives
+\[
+ (a+b+c)\kappa_1=2u_1^3.
+\]
+Fix vertex one and the tangential sign. On this retained fiber both
+other vertices vary by $O(|\delta u_1|)$ at each point, by the same
+intersection calculation and reflection. Stationarity gives perimeter
+increment $o(|\delta u_1|)$. At a nonisolated retained point the last
+identity would imply $0=6u_1^2$. The fibers are countable, so Fubini in
+the outgoing flux coordinates gives nullity (the change from $p$ to
+$u_1$ is locally smooth and invertible away from the endpoints).
+\end{proof}
+
+\section{Realizing the finite matrix on a rough boundary}\label{sec:packets}
+Put $s=d-1$. We use the word cone for a small spherical cap and set
+\[
+ W_a(x)=(2\pi)^{-s/2}\int_{\Sph^{d-1}} e^{\ii x\cdot\omega}a(\omega)\dd\omega.
+\]
+The following details are important when the approximating surfaces
+have corners and when more than two traces meet at one position.
+
+\begin{lemma}\label{lem:graph}
+In orthonormal coordinates let $\gamma(v)=(v,f(v))$ over a ball $I$
+in $\R^s$, with Lipschitz constant $\delta$ for $f$. Fix a direction
+$\omega_*=(p,\pm r)$, $r>0$. For a sufficiently small fixed cone
+and sufficiently small $\delta$, every density supported in a subcone
+of radius $\beta$ around $\omega_*$ satisfies
+\begin{align}
+ \norm{W_a\circ\gamma}_{L^2(I)}&\le C\norm a,\nonumber\\
+ \norm{(\nabla W_a-\ii\omega_*W_a)\circ\gamma}_{L^2(I)}&\le C\beta\norm a.
+ \label{eq:rest}
+\end{align}
+Here $C$ does not depend on $\beta,I$ or graph height. The projected
+trace gradient differs from $\ii p$ times the trace by at most
+$C(\delta+\beta)\norm a$ in $L^2$, and the analogous statement holds
+for the normal derivative with the central signed normal frequency.
+For $0\le\chi\le1$ smooth, supported in the fixed cone and one near
+$\omega_*$, define for $g\in H^1_0(I)$
+\begin{equation}\label{eq:syn}
+ a_g(\omega)=r\chi(\omega)(2\pi)^{-s/2}
+                   \int_I e^{-\ii\gamma(v)\cdot\omega}g(v)\dd v.
+\end{equation}
+Then $\norm{a_g}\le C\norm g$ independently of $\chi$ and
+\begin{equation}\label{eq:match}
+ \norm{W_{a_g}\circ\gamma-g}_{L^2(I)}\le
+ C_\chi\big(\delta\norm g+\norm{\nabla g-\ii p g}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed smooth angular amplitude the kernel with phase
+$(x-y)\cdot\omega$ and its first spatial derivatives are
+$O_M((1+|x-y|)^{-M})$ for all $M$ whenever
+\begin{equation}\label{eq:sep}
+ |(I_d-\omega\omega^T)(x-y)|\ge c|x-y|
+\end{equation}
+on the amplitude support, $c>0$. For $|x-y|\ge1$ integrate by parts on
+the sphere with the spherical gradient of the phase divided by $\ii$
+times its squared length. Each step gains $|x-y|^{-1}$ by smoothness
+on the compact set of allowed unit secants. For two graph points the
+condition holds on a slightly enlarged fixed cone, also for $\tau f$,
+$0\le\tau\le1$: for instance take $\delta<r/4$ and normal component
+$>r/2$ in absolute value. Insert a fixed smooth cutoff equal to one
+on the original cone. Restriction composed with its adjoint now has
+kernel bounded by $C_M(1+|v-u|)^{-M}$. Schur's test gives the first
+bound, and application to $\ii(\omega-\omega_*)a$ gives the second.
+Use the Lipschitz chain rule and normal variation for the consequences.
+Duality gives the uniform bound on $a_g$.
+
+For the kernel in \eqref{eq:match}, differentiate in $\tau$ while
+replacing $f$ by $\tau f$. This adds the factor
+$\ii(f(v)-f(u))\omega_d$, giving an integrable majorant
+$C_{M,\chi}\delta |v-u|(1+|v-u|)^{-M}$ for large $M$. The change from
+the flat operator is $O_\chi(\delta)$ by Schur. In tangential frequency
+$\xi$ the flat multiplier on the zero extension of $g$ is
+\[
+ m(\xi)=r\chi(\xi,\pm\sqrt{1-|\xi|^2})/\sqrt{1-|\xi|^2},
+\]
+extended by zero off the branch. It is smooth, equals one at $p$ and
+satisfies $|m(\xi)-1|\le C_\chi|\xi-p|$. Apply Plancherel.
+\end{proof}
+
+\begin{proposition}\label{prop:local}
+Let $R\to\infty$ and in normalized coordinates $(x-o)/R$ suppose convex
+bodies converge locally to a compact body with interior, or to
+$\R^m\times F$ as in Lemma~\ref{lem:chain}. In the compact case assume
+a fixed containing ball, in the product case a fixed bounded transverse
+projection in these coordinates. Convergence means that compact interior
+sets are eventually inside, and compact exterior sets eventually outside.
+There is a linear family of entire waves with at least $cR^s$ parameters
+and $Q(w)\ge c\norm a^2$, where $a$ is the initial density. For products
+the same estimate holds with $\sum\norm{a_j}^2$ for the sum of families at
+origins with longitudinal separation $\ge C_0 R$, provided the geometric
+choices below work uniformly and $C_0$ is sufficiently large.
+\end{proposition}
+
+\begin{proof}
+Take a fixed string and unit vector $z$ with $\mathcal L(z)>0$ from
+Section~\ref{sec:geometry}. Denote by $e_j$ the unit direction of flight
+$j$, $0\le j<N$. A parameter $\epsilon>0$ will be small. Constants in
+$O(\epsilon)$ may depend on the fixed string but not the shrinking
+patches, apertures or their cutoff derivatives; $o(1)$ as $R\to\infty$
+may depend on all choices. We give construction details in this order
+of limits.
+
+\paragraph{Geometry and the order of choices.}
+At each distinct position choose a disjoint normalized graph box over
+the limiting tangent, with inward last coordinate and slope $\le\epsilon$
+small enough for Lemma~\ref{lem:graph} for all incident directions.
+Such boxes exist uniformly eventually. Indeed, limiting supports of
+nearby boundary points are supports at the regular point (test compact
+interior points), so all normals there approach its unique normal.
+A short inward normal step is interior: otherwise separating supports
+along a sequence of steps would give a support incompatible with the
+unique normal. A small closed disk around that step parallel to the
+tangent is interior, and a corresponding disk just beyond the support
+is exterior. The two inclusions persist. Vertical sections and the
+normal bound give the graphs on a smaller base and a collar of positive
+normalized depth. This argument also permits arbitrarily smaller slope
+bounds in smaller boxes. Use one ambient smooth cutoff $\psi_q$ per
+position, supported well inside its box and one near $q$. Make the
+boxes small enough that the perpendicular bisector of the first flight
+separates its two endpoint boxes.
+
+We specify source and target neighborhoods in normalized coordinates,
+working \emph{backwards} from flight $N-1$. At the final target require
+arrival strictly where $\psi_{q_N}=1$. For each $j=N-1,\ldots,1$:
+\begin{enumerate}
+\item Choose a smooth synthesis cutoff $\chi_j$ about $e_j$ and a small
+source neighborhood at $q_j$ such that lines from it in the cone
+reach the far endpoint strictly inside the already specified arrival
+region at $q_{j+1}$. The cone radius $\beta_j\le\epsilon$ is also small
+enough that $C_{\chi_{j+1}}\beta_j\le\epsilon$ if $j+1<N$.
+\item With $C_{\chi_j}$ fixed, take a smaller graph base $I_j$ at this
+source where the slope $\delta_j\le\epsilon$ satisfies
+$C_{\chi_j}\delta_j\le\epsilon$. Its graph is in the source neighborhood
+where $\psi_{q_j}=1$. Take a projected smooth cutoff $\rho_j$ with
+support buffered inside $I_j$ and equal to one near the contact.
+Require the preceding flight to arrive strictly inside that last region.
+\end{enumerate}
+Finally take a small disk of sources through the midpoint of the first
+flight normal to $e_0$, strictly interior, and a cone of radius
+$\beta_0\le\epsilon$ with $C_{\chi_1}\beta_0\le\epsilon$, meeting the
+two prescribed regions (at $q_0$ use $\psi_{q_0}=1$). The string has
+at least two flights. Constants $C_{\chi_j}$ can throughout be replaced
+by their maxima with one.
+
+To detail the separation in these choices, the central full line meets
+the limiting boundary only at the two transverse endpoints. On any
+bounded part outside open endpoint neighborhoods perpendicular distance
+to that line has a positive minimum on the boundary. This persists for
+small perturbations and the approximants: bounded limits of boundary
+points are on the limiting boundary. In the product the transverse
+bound and the nonzero transverse speed imply \eqref{eq:sep} at large
+distances. At the source end of a synthesized flight take the initial
+endpoint neighborhood in the larger graph. After $I_j$ shrinks, secants
+from $\supp\rho_j$ to the rest of that graph outside $I_j$ still obey
+\eqref{eq:sep} by the slope bound, and have a fixed positive normalized
+length by the buffer. This avoids having to shrink $\chi_j$ again.
+All separations used outside cutoff regions hold with positive margins,
+also within distance $1/R$ of the boundary, taking slightly smaller
+regions of constancy first. Repeated positions admit different source
+cutoffs at different visits.
+
+\paragraph{First wave and flux.}
+Use physical lengths from now on; all spatial cutoffs are rescaled,
+with derivatives $O(R^{-1})$. In an orthonormal frame on $e_0^\perp$
+write $\xi$ for the projection of $\omega$, $x_*$ for the physical
+midpoint. With $A_0$ a nonzero smooth amplitude inside the first cone,
+take
+\begin{equation}\label{eq:initial}
+ a(\omega)=A_0(\omega)e^{-\ii x_*\cdot\omega}
+     \sum_{\ell\in\Z^s,\ |h\ell|\le bR}u_\ell e^{-\ii h\ell\cdot\xi}.
+\end{equation}
+Here $b>0$ is small enough for the source disk, and $h$ is large and
+fixed. The change to $\xi$ has Jacobian $\omega\cdot e_0$ bounded away
+from zero. Choose $h$ so a cube of side $2\pi/h$ fits where $|A_0|$ is
+bounded below. Orthogonality on that period cube and a finite covering
+by period cubes yield $\norm a\asymp\norm u_{\ell^2}$, with dimension
+$\gtrsim R^s$. Normalize $\norm a=1$ and put $w_0=W_a$.
+
+For every flight the estimates called negligible below are pointwise
+for value and first derivatives, with bound for every $M$
+\begin{equation}\label{eq:tail}
+ C_M R^{-M}(1+|x-o|/R)^{-M}.
+\end{equation}
+They hold on the boundary and its unit collar outside the two prescribed
+endpoint regions. For the first wave apply \eqref{eq:sep} to each source
+in \eqref{eq:initial}; extra integrations absorb
+$\sum|u_\ell|=O(R^{s/2})$. The same argument applies on the midpoint
+hyperplane outside the body, since the sources have a uniform interior
+margin there and the secants are perpendicular to $e_0$.
+
+The divergence-free current $J=\Ima(\bar w_0\nabla w_0)$ has total
+flux one through that full hyperplane with normal $e_0$. Indeed,
+Plancherel in $\xi$ gives $\int (\omega\cdot e_0)|a|^2
+\dd\omega/(\omega\cdot e_0)=1$. Apply the divergence theorem to the two
+halves. The outward fluxes localized by $\psi_q^2$ are $-1+o(1)$ and
+$1+o(1)$, respectively. All tail integrals are negligible: in a ball
+of radius $T$ any convex boundary has area $\le C_d T^s$ by intersecting
+with the doubled ball and using surface monotonicity. The latter follows
+by averaging the projection formula
+$\int_{\partial K}|\nu\cdot e|\dd S=2|\operatorname{proj}_{e^\perp}K|$.
+The volume bound is $C_dT^d$; sum on dyadic balls. By \eqref{eq:rest}
+and the surface factor $1+O(\epsilon^2)$, each endpoint satisfies
+\begin{equation}\label{eq:norm}
+ r_i\norm{(\psi_{q_i} w_0)\circ\gamma_i}^2=1+O(\epsilon)+o(1),
+ \qquad i=0,1,
+\end{equation}
+with projected measure and physical graph $\gamma_i$.
+
+\paragraph{Subsequent waves.}
+For $j=1,\ldots,N-1$ now in forward order, synthesize $w_j$ by
+\eqref{eq:syn} with $\chi_j$, $I_j$, direction $e_j$ and
+$g=\rho_j(w_{j-1}\circ\gamma_j)$. All densities and all endpoint trace
+norms are bounded by constants independent of the small choices, by
+the uniform parts of Lemma~\ref{lem:graph} iterated a fixed number of
+times. The shared tangential projection is $p_j$, hence
+\[
+ \norm{\nabla g-\ii p_jg}\le C(\beta_{j-1}+\delta_j)+O(R^{-1}).
+\]
+The backward choices and \eqref{eq:match} give error $O(\epsilon)+o(1)$
+on $I_j$. Outside the source base at this end and outside the prescribed
+far arrival region, \eqref{eq:tail} follows by applying \eqref{eq:sep}
+to the angular kernel \emph{before} integrating the data, since
+$\norm g_{L^1}\le C R^{s/2}$. The preceding wave was negligible on the
+shared box off $\{\rho_j=1\}$. Thus
+\[
+ \norm{(\psi_{q_j}(w_j-w_{j-1}))\circ\gamma_j}\le O(\epsilon)+o(1).
+\]
+Applying total current conservation to $w_j$ and using \eqref{eq:rest}
+propagates \eqref{eq:norm} to the next endpoint. This proves it at
+both ends of every flight, without any transport through a corner.
+
+\paragraph{Repeated contacts and exact trace extensions.}
+Set $w=\sum_j z_jw_j$. For each visit $i$ let $F_i$ be the cutoff trace
+of one incident wave; let $B_i,C_i$ denote the sums for that visit of
+the incident traces and outward derivatives with coefficients, cutoff
+applied after differentiation. With $E$ denoting varying projected $L^2$
+errors of size $O(\epsilon)+o(1)$, we have
+\begin{align*}
+ r_i\norm{F_i}^2&=1+O(\epsilon)+o(1), & B_i&=(z_{i-1}+z_i)F_i+E,\\
+ C_i&=\ii r_i(z_{i-1}-z_i)F_i+E, &
+ \nabla B_i&=\ii p_i B_i+E,\qquad \nabla F_i=\ii p_iF_i+E.
+\end{align*}
+At equal positions use the same coordinates. Different visits have
+$p_i\ne p_j$. Integration by parts on the base in the direction
+$(p_i-p_j)/|p_i-p_j|$ gives
+\[
+ |p_i-p_j|\,|\ip{F_i}{F_j}|\le
+ \norm{\nabla F_i-\ii p_iF_i}\norm{F_j}+
+ \norm{F_i}\norm{\nabla F_j-\ii p_j F_j}.
+\]
+The right side is $O(\epsilon)+o(1)$. No derivative of the normal is
+taken. Therefore the real boundary flux in \eqref{eq:Q} is
+$\sum_i2\Rea(\ii z_{i-1}\bar z_i)+O(\epsilon)+o(1)$.
+
+On each physical graph collar use coordinates $(v,f(v)+y)$ and extend
+the actual trace $B_i$ by
+$B_i(v)e^{-|p_i|y}\theta(y/R)$, with smooth $\theta$ equal to one near
+zero and supported before the uniform collar ends. The Jacobian is one
+and the energy distortion is $1+O(\epsilon)$ by the slope bound. The
+flat energy is
+\[
+ \frac{\norm{\nabla B_i}^2+|p_i|^2\norm{B_i}^2}{2|p_i|}+o(1)
+ =h_i|z_{i-1}+z_i|^2+O(\epsilon)+o(1).
+\]
+Here $|p_i|>0$ is fixed. Cross energies at repeated positions have the
+same error bound by the trace orthogonality and gradient estimates;
+different boxes are disjoint. To restore the residual trace of flight
+$j$, add inside $K$ the function
+\[
+ z_j w_j(1-\psi_{q_j}-\psi_{q_{j+1}})\,(1-\dist(x,\partial K))_+ .
+\]
+It and its weak gradient obey \eqref{eq:tail}. Thus the harmonic
+minimum in \eqref{eq:Q} costs at most the summed model costs plus
+$O(\epsilon)+o(1)$. We obtain $Q(w)\ge\mathcal L(z)-O(\epsilon)-o(1)$;
+first fix $\epsilon$ small, then take $R$ large.
+
+\paragraph{Summation over many origins.}
+Make $C_0$ exceed twice the normalized radii containing the main boxes
+and extensions so the main terms are disjoint across origins. For
+$\rho_j(x)=(1+|x-o_j|/R)^{-M}$ and $M>d+1$, packing gives
+$\sum_j\rho_j\le C$ and the ball bounds above give
+$\int\rho_j\dd\mu\le CR^d$ for boundary or volume measure. All residual
+terms (after removing the actual cutoff terms, not their model
+approximations) have bounds $C_M R^{-M}\rho_j\norm{a_j}$. Weighted
+Cauchy--Schwarz bounds the squared norm of any sum of them by
+$C_M R^{d-2M}\sum_j\norm{a_j}^2$. The main terms have squared norms
+$O(\sum_j\norm{a_j}^2)$ and add in the quadratic forms. This proves
+the asserted simultaneous positivity, even for arbitrarily many origins.
+\end{proof}
+
+\section{Axes and limits of convex bodies}\label{sec:axes}
+We prove \eqref{eq:main} by excluding a sequence with $B(1)\ge1$,
+$L\to\infty$ and $G(1)/P\to0$. Use translations, rotations and numbers
+$a_1\ge\cdots\ge a_d>0$ such that, for $T=\operatorname{diag}(a_i)$,
+\begin{equation}\label{eq:box}
+ T\mathbb B^d\subset K\subset C_d T\mathbb B^d,
+ \qquad L\asymp a_1,\quad V\asymp\prod_i a_i,\quad
+ P\asymp\prod_{i<d}a_i .
+\end{equation}
+Here $\mathbb B^d$ is the open unit ball. To see the first assertion,
+send a maximum-volume inscribed closed simplex in $\bar K$ to a fixed
+regular simplex centered at zero with inradius one. All barycentric
+coordinates of the image have absolute value $\le1$ by replacing a
+vertex. Undo the affine map and take singular axes. Surface comparison
+follows from projection monotonicity and comparison with inscribed and
+circumscribed coordinate boxes. We have $a_d\ge c>0$ by
+$1\ge\lambda_1$ and one-dimensional Dirichlet Poincar\'e in the last
+coordinate. All sequence passages below are subsequential.
+
+We record two elementary facts about the limits we use. A sequence of
+closed convex bodies between fixed concentric positive-radius balls
+has a Hausdorff convergent subsequence, for example by equicontinuity
+of the support functions. If the limit is $C$, then
+$(1-o(1))C\subset C_j\subset(1+o(1))C$ by the support inequalities.
+Let $U$ be the interior of its projection on the first $m$ coordinates,
+and let $F(u)=\{y:(u,y)\in\operatorname{int} C\}$ for $u\in U$.
+The projection of the interior equals $U$ by convexity, and the closed
+fiber here is $\overline{F(u)}$ (interpolate with an interior point in
+that fiber). For $u_j\to u\in U$, any compact subset of $F(u)$ is inside
+all the approximating open fibers at $u_j$ eventually. Bounded limits
+of points of these fibers belong to $\overline{F(u)}$. In particular,
+with a fixed center in $F(u)$, for every $0<\eta<1$ all fibers over
+sufficiently near base points of all sufficiently late approximants
+contain $(1-\eta)F(u)$ and lie in $(1+\eta)F(u)$ (homotheties here and
+below are about the specified center). For the inner inclusion use
+compact containment of the smaller closure; for the outer inclusion
+use compactness and closed limits. The same holds for the limit fibers.
+
+\subsection{All axes tending to infinity}
+Suppose $R=a_d\to\infty$. Let $m$ ratios $a_i/R$ tend to infinity,
+all others remaining bounded. Scale the first $m$ coordinates by
+$a_i^{-1}$ and the last $n=d-m$ by $R^{-1}$. The normalized closures
+converge as just described. If $m=0$, Proposition~\ref{prop:local}
+gives $G(1)\gtrsim R^{d-1}\asymp P$ immediately. Otherwise let
+$T_\parallel=\operatorname{diag}(a_1,\ldots,a_m)$ and take origins
+$o=(T_\parallel u,0)$. At $u\to0$ the isotropic scale $R$ limit about
+these origins is $\R^m\times\overline{F(0)}$: bounded longitudinal
+increments in units of $R$ are $o(1)$ in the anisotropic base, and the
+fiber inclusions apply. There is a common bounded transverse projection.
+
+Fix the product string and all choices in Proposition~\ref{prop:local}
+with strict margins, including a fixed small error. They work for all
+$|u|<\delta$ for some fixed $\delta>0$ and all sufficiently late members.
+Indeed failure of any of the finitely many geometric conditions for
+every such neighborhood and tail would select $u_j\to0$ in contradiction
+to the product convergence. The analytic estimates are uniform once
+those margins and the cutoffs are fixed. A longitudinal grid of spacing
+$C_0R$ in this region supplies $\gtrsim\prod_{i\le m}(a_i/R)$ origins.
+Simultaneous positivity and Section~\ref{sec:index} give
+\[
+ G(1)\gtrsim R^{d-1}\prod_{i\le m}(a_i/R)\asymp P .
+\]
+
+\section{Bounded shortest axis: a strict loss on a frequency shell}\label{sec:bounded}
+Now suppose $a_d$ stays bounded. Let $m\ge1$ be the number of axes
+tending to infinity, the remaining $n=d-m\ge1$ axes bounded above
+and below. Write $(x,y)\in\R^m\times\R^n$, $u=T_\parallel^{-1}x$,
+$A_*=\det T_\parallel\asymp P$. Take the compact limit $C$ in $(u,y)$
+coordinates, with $U,F(u)$ as above. Write $F_j(u)$ for the fibers of
+the approximants, using $j$ as sequence index. All transverse sets are
+inside a fixed box. The two ingredients are a strict threshold and a
+missing band of longitudinal frequencies.
+
+\begin{lemma}\label{lem:threshold}
+Some $u_0\in U$ has $\lambda_1(F(u_0))<1$.
+\end{lemma}
+\begin{proof}
+Suppose the contrary. On every nonempty $F_j(u)$ the first eigenvalue
+is then $\ge1-o(1)$ uniformly, and the infimum of the Dirichlet quotient
+on mean-zero functions is $\ge1+\delta$ for some fixed $\delta>0$ and
+all large $j$. To justify both claims, take a contrary sequence of
+base points tending to $u\in\bar U$ and normalized transverse trials
+of bounded energy. Zero extension and Rellich in the fixed box give a
+strong $L^2$, weak $H^1$ limit supported in the closed fiber $C_u$,
+by compactness of the normalized bodies. It has norm one, so this convex
+fiber has interior, and the limit belongs to $H^1_0(\operatorname{int} C_u)$
+by contraction and mollification. Even at $u\in\partial U$ its first
+eigenvalue is $\ge1$: interpolate with one fixed interior point of $C$
+to put homothetic copies of ratio $1-\eta$ in interior fibers and send
+$\eta\downarrow0$. This proves the first assertion. In the mean-zero
+case a limit of energies $\le1+o(1)$ would be a mean-zero ground state,
+impossible by simplicity and positivity on the connected fiber.
+
+For $v\in C_c^\infty(K)$ each $\partial_{y_i}v$ has zero fiber integral,
+whereas $\partial_{x_i}v$ is at least Dirichlet on each fiber. Thus
+\begin{align*}
+ \norm{\Delta v}^2&=\norm{D_y^2v}^2+2\norm{\nabla_y\nabla_x v}^2+
+                      \norm{D_x^2v}^2\\
+ &\ge (1+\delta)\norm{\nabla_y v}^2+2(1-o(1))\norm{\nabla_x v}^2.
+\end{align*}
+Closure contradicts $B(1)\ge1$.
+\end{proof}
+
+For transverse $F$ define
+\begin{equation}\label{eq:density}
+ M_E(F)=\frac{|\mathbb B^m|}{(2\pi)^m}
+            \sum_\ell (E-\lambda_\ell(F))_+^{m/2},\qquad M_E(\emptyset)=0.
+\end{equation}
+For $1\le E\le2$ only boundedly many terms occur by box comparison.
+Homothety and the fiber inclusions imply continuity of $M_1(F(u))$
+on $U$. On a longitudinal torus of side $l$ impose transverse clamping,
+meaning the $H^2$ closure of smooth periodic functions compactly supported
+in the transverse open set. In a Fourier mode of squared longitudinal
+frequency $x=|2\pi k/l|^2$ the shifted form is
+\begin{equation}\label{eq:mode}
+ q_{x,E}(v)=\norm{\Delta_y v}^2+(2x-E)\norm{\nabla_y v}^2+
+                       x(x-E)\norm v^2,\qquad v\in H^2_0(F).
+\end{equation}
+Enlarging to the transverse Dirichlet Laplacian domain diagonalizes it
+with entries $(\lambda+x)(\lambda+x-E)$. Thus the total nonpositive
+index is at most
+\begin{equation}\label{eq:lat}
+ l^m M_E(F)+O(l^{m-1}+1).
+\end{equation}
+Indeed count lattice balls including the sphere, using unit cubes
+and a bounded-width shell. The scalar Dirichlet count strictly below one
+on an open longitudinal cube of side $l$ times $F$ is
+$l^m M_1(F)+O(l^{m-1}+1)$ by the positive-orthant sine lattice of mesh
+$\pi/l$, with the same error for excluding coordinate faces and ties.
+All errors are uniform in the transverse sets inside our fixed box.
+
+\begin{lemma}\label{lem:loss}
+For some fixed open ball $W\Subset U$ around $u_0$, the bound
+\eqref{eq:lat} improves by $-c l^m$, $c>0$, whenever $E\ge1$ is
+sufficiently close to one and $F$ is the transverse projection of the
+part of a sufficiently late approximant above any nonempty open base
+cube or rectangle contained in $W$.
+\end{lemma}
+\begin{proof}
+Let $F_0=F(u_0)$ and $x_0=1-\lambda_1(F_0)>0$. At $(x_0,1)$ the enlarged
+form is nonnegative, with kernel the first mode. That mode is not
+clamped: zero extension would give a nonzero global $L^2$ eigenfunction.
+In fact $q_{x_0,1}\ge c_0\norm{\Delta v}^2$ on $H^2_0(F_0)$ for some
+$c_0>0$. This follows from identity plus compactness in that norm, or
+by weak compactness and strong $H^1$ convergence of a minimizing sequence
+normalized by $\norm{\Delta v}=1$. The strict bound persists for nearby
+$x,E$ on a slightly enlarged homothetic copy of $F_0$: pull back by
+dilation, multiplying the three terms by $a^{n-4},a^{n-2},a^n$ at ratio
+$a$, and use Poincar\'e. Choose a closed interval of positive length
+$J\Subset(0,x_0)$ in this neighborhood, then the homothety error small
+enough that $x+\lambda_1((1-\eta)F_0)<1$ throughout $J$. By the fiber
+inclusions, after shrinking $W$, every projection in the assertion
+contains $(1-\eta)F_0$ and lies in $(1+\eta)F_0$. Extend clamped trials
+by zero to the latter set. Each mode with $x\in J$ contributes at least
+one enlarged direction and no clamped direction. The fixed annulus has
+positive $m$-volume; lattice counting yields the claimed loss with a
+possible adjustment of the error term.
+\end{proof}
+
+\subsection{Localization and passage to the integral}
+Let $l\to\infty$ with $l/a_m\to0$ and $b=\sqrt l$. Tile the physical
+base by cubes $Q$ of side $l$; write $Q^+$ for their enlargements by $b$
+on each side. Let $F_Q^+$ be the transverse projection above $Q^+$,
+and let $F_Q^-$ consist of $y$ with $\bar Q\times\{y\}\subset K$.
+These are open convex sets or empty, the latter definition using
+compactness of $\bar Q$. Dirichlet bracketing from within gives
+\begin{equation}\label{eq:lower}
+ D(1)\ge\sum_{Q}\left[l^m M_1(F_Q^-)-O(l^{m-1}+1)\right].
+\end{equation}
+Here and in the upper bound we sum only over cubes whose enlargement
+meets the projection; there are $O(A_*/l^m)$ by the box bound.
+
+Choose a smooth partition $\sum\chi_Q^2=1$ subordinate to $Q^+$, with
+bounded overlap and derivatives of orders one and two bounded by
+$C/b,C/b^2$ respectively. For instance use products of cutoffs that
+are one on the closed cubes and normalize by the square root of the sum
+of squares. Extend $v\in H^2_0(K)$ by zero. The functions $\chi_Q v$
+belong to the periodic clamped spaces of longitudinal period $l+4b$ and
+transverse set $F_Q^+$: this holds for test functions by the support
+buffers and then by closure. On the clamped nonpositive spectral space
+we have $\norm{\Delta v}\le\norm{\nabla v}$, $\norm v\le C\norm{\nabla v}$
+by transverse Poincar\'e. Product expansion and the triangle inequality
+in the direct sum yield
+\begin{align*}
+ \left(\sum_Q\norm{\Delta(\chi_Q v)}^2\right)^{1/2}
+ &\le\norm{\Delta v}+C b^{-1}\norm{\nabla v}+C b^{-2}\norm v,\\
+ \sum_Q\norm{\nabla(\chi_Q v)}^2&=\norm{\nabla v}^2+\sum_Q\norm{v\nabla\chi_Q}^2.
+\end{align*}
+The localized map is injective and its image nonpositive for the direct
+sum at $E=(1+C'/b)^2$. In particular no free fourth-order cuts are
+used. By \eqref{eq:lat} and Lemma~\ref{lem:loss},
+\begin{equation}\label{eq:upper}
+ B(1)\le\sum_Q (l+4b)^m\left[M_E(F_Q^+)-c\one_{T_\parallel^{-1}Q^+\subset W}\right]
+                      +o(A_*).
+\end{equation}
+
+Divide by $A_*$. Regarding each summand density as constant on
+$T_\parallel^{-1}Q$, both uncorrected sums converge to
+$\int_U M_1(F(u))\dd u$. Indeed the enlarged normalized mesh tends to
+zero. At every interior base point both sets are trapped between
+homothetic copies of its limiting fiber with arbitrarily small error,
+and outside $\bar U$ both are eventually empty. The projection boundary
+is null. Apply dominated convergence using the uniform box bound,
+$(l+4b)/l\to1$ and $E\to1$. The correction in \eqref{eq:upper} tends to
+$c|W|>0$ by the same reasoning. We have proved $G(1)\gtrsim A_*\asymp P$,
+excluding the last possible sequence.
+
+\subsection{Conclusion of the counting and index estimates}
+If no constants in \eqref{eq:main} existed, one could use trial constants
+$c=1/j$, $R=j$ to produce the excluded sequence. Dilation restores
+\eqref{eq:main}. At $t=\Lambda_k$, $k\le B(t)\le D(t)$.
+After dilation all $a_i\ge c_d'>0$, so enclosing box sine counting gives
+$D(1)\le C_d\prod_i a_i\le C'_d L^d$ in dilated lengths. Also
+$P\gtrsim (\prod_i a_i)^{(d-1)/d}$ by \eqref{eq:box}. Thus for $k$
+sufficiently large the diameter test holds and the integer $D(t)-k$
+is at least $\beta_d k^{(d-1)/d}$ for a fixed positive $\beta_d$.
+This proves the strict rounded shift even at
+multiplicities. In a slab $\Lambda_k\ge\lambda_1\ge\pi^2/w^2$; the
+aspect-ratio condition makes the integer gap positive for every $k$.
+Sharpness is proved in Section~\ref{sec:ball}.
+
+\section{Stokes: an exact index and a different obstruction}\label{sec:stokes}
+Write $\mu_i=\lambda_{\lceil i/(d-1)\rceil}$ for the ordered scalar
+spectrum with $d-1$ copies. It is not the full vector spectrum, which
+has $d$ copies. This distinction matters even at leading order.
+
+\subsection{The pressure boundary space}
+Use arbitrary $t>0$. On $X=H^1_0(K;\C^d)$ take the shifted form
+$a_t(u)=\norm{\nabla u}^2-t\norm u^2$. Set
+\[
+ Y=\ker\Div\cap X,\qquad Z=\nabla H^2_0(K),\qquad E=Y\oplus Z.
+\]
+The two summands are closed and orthogonal for both the mass and the
+gradient inner products, by approximation and integration by parts.
+The count on $Z$ is exactly $B(t)$ by the Hessian identity. Let
+\[
+ r_t=\dim\big(E\cap\ker(-\Delta_D-t)^d\big),
+\]
+where the kernel notation means $d$ copies of the scalar eigenspace.
+Define the compatible pair space
+\[
+ \mathcal C_t=\{(w,H):(-\Delta-t)w=0,\ H=\nabla h,\ \Delta h=0,
+                   \quad u=w-H\in X\}.
+\]
+The equations are distributional in the interior. This imposes equality
+of boundary values through the difference and does not presume separate
+Sobolev traces for the two terms. On this space use
+\begin{equation}\label{eq:pressure}
+ Q_{\rm pr}(w,H)=-a_t(w-H)=-t\Rea\ip{H}{w-H}_{H^{-1},H^1_0}.
+\end{equation}
+The pairing exists since $(-\Delta-t)u=tH$. For $w,H\in H^1$, Green's
+identity gives the boundary realization
+\begin{equation}\label{eq:pressurebd}
+ Q_{\rm pr}=\Rea\int_{\partial K}\bar w\cdot\partial_\nu w\dd S
+                         -\norm{\nabla H}^2+t\norm H^2,
+\end{equation}
+with weak conormal pairing understood. Indeed the first two terms are
+$\norm{\nabla u}^2-t\norm w^2=-t\Rea\ip wH$, since $-\Delta u=tw$.
+Also $\norm H^2$ is the harmonic energy of $h$. The mass term in
+\eqref{eq:pressurebd} is essential.
+
+\begin{proposition}\label{prop:pressure}
+With no restriction on poles,
+\begin{equation}\label{eq:exactStokes}
+ dD(t)-S(t)-B(t)=\ind_+Q_{\rm pr}-r_t,\qquad
+ G_s(t)=\ind_+Q_{\rm pr}-r_t-G(t).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The map $(w,H)\mapsto u$ identifies $\mathcal C_t$ with $E^{\perp_{a_t}}$.
+For an element of this complement the distribution $F=(-\Delta-t)u$
+is curl-free by testing against compactly supported solenoidal fields
+with two components $(\partial_j\phi,-\partial_i\phi)$ in positions
+$i,j$. It has zero divergence by testing against test gradients. Thus
+$\Delta F=0$, so $F$ is smooth inside and $F/t$ is a harmonic gradient
+by convexity. Set $H=F/t$ and $w=u+H$. Conversely such a gradient
+annihilates test gradients and test solenoidal fields. The latter are
+dense in $Y$ by zero extension, inward contraction and convolution, all
+preserving zero divergence. This proves both directions and uniqueness.
+Apply Lemma~\ref{lem:inertia} to $E$ and use the orthogonal sum.
+\end{proof}
+
+In particular this is a \emph{difference} of indices for the $(d-1)$-copy
+question. Replacing it by a single scalar positive-space construction
+would lose a whole boundary term. At regular energies one can instead
+use the form on $Y^{\perp_{a_t}}$ alone (arbitrary pressure gradients,
+not necessarily harmonic); its negative index compares with $d$ copies,
+not $d-1$. Even away from poles $w$ in \eqref{eq:pressure} need not be
+solenoidal. A solenoidal $w$ with these compatible data gives $u\in Y$
+and hence a null vector, not a strictly positive direction.
+
+In dimension two (compare \cite{Kel}) the rotation of the clamped gradient is an isometry
+of both Rayleigh pairs onto $Y$. For surjectivity approximate as above
+by smooth compactly supported solenoidal fields. Their rotated fields
+have global smooth potentials on $\R^2$, constant on the connected
+exterior of a compact convex subset of $K$ containing the support.
+Subtract this constant. The potentials converge in $H^2_0$ by the
+gradient norm and Poincar\'e. This proves $S=B$ including multiplicities.
+
+\subsection{Reflection in a flat model}
+Use inward coordinate $y$, suppress a tangential factor of frequency
+$p$, $a=|p|\in(0,1)$, $r=\sqrt{1-a^2}$, $\alpha=\arccos a$.
+The clamped combination $e^{-\ii ry}+R e^{\ii ry}+H e^{-ay}$ has
+$1+R+H=0$, $\ii r(R-1)-aH=0$, so $R=-e^{-2\ii\alpha}$.
+For no slip take tangential axis $p/a$ and inward normal as a two-frame.
+Incoming and reflected transverse polarizations in that plane may be
+chosen as $(r,a)$ and $(-r,a)$. The harmonic gradient polarization is
+$(\ii,-1)$. The no-slip equations are
+\[
+ r(1-R)+\ii C=0,\qquad a(1+R)-C=0.
+\]
+They give the same $R$ in this moving frame. Each of the $d-2$
+perpendicular polarizations reflects with $-1$. This local identity
+does not identify moving polarization frames at successive reflections,
+or give a counting law. The relative phase integral for the single
+channel is, with $s=d-1$ and $v_s=|\mathbb B^s|$,
+\[
+ \frac{1}{(2\pi)^s}\int_{|p|<1}\frac{\arccos|p|}{\pi}\dd p
+ =\frac{v_s}{2\pi(2\pi)^s}
+       \operatorname{Beta}\left(\frac{s+1}{2},\frac12\right)
+\]
+by radial integration by parts. It is not being used as a remainder
+estimate.
+
+\subsection{A high-index counterexample to surface normalization}
+Let $m=d-1\ge2$ and $K_L=(0,L)^m\times(0,\pi)$. Choose a nonzero
+solenoidal $v\in C_c^\infty((0,1)^m;\R^m)$ by taking two crossed
+derivatives of a bump. In $k$ disjoint subcubes of the base of side
+$L/\lceil k^{1/m}\rceil$, place translated rescalings $v_j$ and take
+$u_j=(v_j(x)\sin y,0)$. These are no-slip solenoidal trials. Hence
+\begin{equation}\label{eq:slab}
+ 1<\sigma_k\le1+C_m k^{2/m}/L^2.
+\end{equation}
+Choose $L/k^{1/m}\to\infty$. At $t=\sigma_k$ only the first transverse
+Dirichlet row occurs; its non-strict count is $O_m(k)$ by enclosing the
+positive lattice points in a ball of radius $C'_m k^{1/m}$. Thus
+$S(t)\le d\#\{\lambda_i\le t\}=O_m(k)$ by restriction of the full
+vector form. But $P\ge2L^m$, which may grow arbitrarily fast compared
+to $k$. This proves Theorem~\ref{thm:slab}. In these examples $B(t)=0$
+eventually: for clamped trials $\partial_y v$ has zero integral and
+zero endpoint values in the width-$\pi$ variable, so periodic Poincar\'e
+gives $\norm{v_{yy}}^2\ge4\norm{v_y}^2$; the mixed derivatives give
+$2\norm{\nabla_x v}^2$ by ordinary Poincar\'e. In particular the two
+nonempty-spectrum conditions cannot be interchanged.
+
+\subsection{Pointwise comparison in broad plates}\label{sec:plate}
+There is nevertheless a pointwise surface gap when the transverse
+dimension is one and the limiting first band has positive phase volume.
+We give details because multiplying a solenoidal field by the cutoffs
+of Section~\ref{sec:bounded} does not preserve the constraint.
+
+\begin{proposition}\label{prop:plate}
+Work at energy one in the setting of Section~\ref{sec:bounded} with
+$m=d-1$, $n=1$. If some limiting interior fiber has length $>\pi$,
+then $\liminf G_s(1)/P>0$ along the converging sequence. In particular,
+given $M<\infty$, $\delta>0$, there exist $C,c>0$ depending just on
+$d,M,\delta$ such that
+\[
+ a_d\le M,\qquad a_{d-1}\ge C,\qquad \lambda_1(K)\le 1-\delta
+ \quad\Longrightarrow\quad G_s(1)\ge cP
+\]
+in the axes convention \eqref{eq:box}.
+\end{proposition}
+\begin{proof}
+Above a longitudinal torus take the transverse interval $(0,h)$ with
+Dirichlet boundary. In horizontal Fourier mode $\xi\ne0$ put $x=|\xi|^2$.
+The $m-1$ components perpendicular to $\xi$ in the base are independent
+scalar copies. The component $u$ along $\xi$ and the vertical component
+$v$ obey $\ii\sqrt x\,u+v'=0$, hence $u=\ii v'/\sqrt x$ and $v\in H^2_0$.
+The shifted energy at one of this pair equals $q_{x,1}(v)/x$, by
+\eqref{eq:mode}. Thus at most $m$ copies of the scalar mode count occur,
+and at least one direction is lost on the shell in Lemma~\ref{lem:loss}
+near a strictly active fiber. These statements concern the exactly
+solenoidal mode, including null directions.
+
+For localization instead impose the nonnegative penalty
+$\tau\norm{\Div u}^2$ in addition to the ordinary vector Dirichlet energy.
+Use $Q^+$ and $\chi_Q$ of Section~\ref{sec:bounded} on the solenoidal
+spectral subspace below or at one. The localized divergences are
+$\nabla\chi_Q\cdot u$, so their summed squared norm is
+$\le C b^{-2}\norm u^2$. The first-order partition identity there shows
+the localized map is nonpositive for the direct sum of penalized
+periodic forms shifted by $E=1+C(1+\tau)/b^2$. Take $\tau=b\to\infty$.
+The same injectivity argument bounds $S(1)$ by the sum of their counts.
+
+Here is a justification of the modewise limiting upper bound, including
+zero frequency and varying intervals. On a normalized base cell
+$T_\parallel^{-1}Q$ take the height of $F_Q^+$ (zero if empty), and on
+each frequency cube of side $2\pi/(l+4b)$ use the mode at its center on
+the periodic lattice. Set the resulting count function to zero on empty
+cells. The sum of the periodic counts divided by $A_*$ is the integral
+of this function in base and frequency times
+$(1+4b/l)^m/(2\pi)^m$. It is supported in a common bounded set and
+bounded by a constant, by dropping the penalty and using the maximal
+height. At almost every interior base point the height tends to the
+limiting fiber length $h$, by the sandwich in Section~\ref{sec:axes}.
+For fixed $\xi\ne0$ the limsup of the cell counts is at most the
+nonpositive index of the exactly solenoidal limiting mode. Indeed take
+an orthonormal basis of a nonpositive space of the recurring dimension,
+translate the intervals to start at zero, extend by zero and pass to
+weak $H^1$, strong $L^2$ limits in a common larger interval. These
+limits are Dirichlet on $(0,h)$, orthonormal, and satisfy the limiting
+divergence equation because $\tau\to\infty$. Lower semicontinuity on
+every linear combination gives the asserted index bound. Outside the
+closed projection the count is eventually zero, and $\xi=0$ is null.
+
+Apply reverse Fatou with the uniform integrable bound. The scalar part
+of the resulting upper bound is $m\int_U M_1(F(u))\dd u$ and the shell
+deduction is strictly positive on a product of a base neighborhood and
+a fixed annulus. Compare with \eqref{eq:lower}. This proves the first
+assertion. For the uniform statement, a contrary sequence with
+$a_{d-1}\to\infty$ has a normalized converging subsequence as before.
+Slicing a scalar ground state shows that the supremal fiber length is
+at least $\pi/\sqrt{1-\delta}$ for $0<\delta<1$. Limit endpoints give
+a closed fiber at least this long, and interpolation with a fixed interior
+point gives an interior fiber longer than $\pi$. This contradicts the
+first assertion. For $\delta\ge1$ the hypotheses are empty.
+\end{proof}
+
+\section{Exact ball spectra and optimal powers}\label{sec:ball}
+Here $K=\mathbb B^d$, $t=k^2$ with $k>0$ a frequency, $\nu_l=l+(d-2)/2$,
+and $N_l=N_l(k)$ counts the positive zeros $\le k$ of $J_{\nu_l}$.
+Let $h_l=h_l^{(d)}$ be the dimension of homogeneous harmonic polynomials
+of degree $l$, with negative subscripts zero. The generating function is
+$(1-z^2)/(1-z)^d$, by subtracting the polynomials divisible by $|x|^2$
+in the homogeneous harmonic decomposition. Write $D_+$ for the count
+including equality. We prove
+\begin{align}
+ D_+&=\sum_{l\ge0} h_l N_l, & B&=\sum_{l\ge0}h_l N_{l+1},\label{eq:ballD}\\
+ S&=\sum_{l\ge0}(d h_l-h_{l+1}-\one_{l=1})N_l.\label{eq:ballS}
+\end{align}
+This supplies independent checks on both indices. For related ball
+calculations see \cite{BLPS,RT}; we derive the formulas here.
+
+Separation into spherical harmonics gives regular radial factor
+$f_l(r)=r^{-(d-2)/2}J_{\nu_l}(kr)$ for Helmholtz and $r^l$ for
+harmonic functions. The buckling equation splits into these two parts
+since $\Delta(\Delta+k^2)v=0$. The zero-trace combination is
+$f_l(r)-f_l(1)r^l$, whose derivative at one is $-kJ_{\nu_l+1}(k)$.
+This gives \eqref{eq:ballD}: angular projections of clamped functions
+have both radial traces zero, and the displayed smooth clamped solutions
+satisfy the weak equation by integration by parts. The counts are finite
+since the angular potential is $l(l+d-2)/r^2$.
+
+To derive \eqref{eq:ballS} first keep $k^2$ off the scalar spectrum.
+Every harmonic gradient $H$ in \eqref{eq:pressure} is a sum of homogeneous
+harmonic gradients of degrees $l\ge0$, of dimensions $h_{l+1}$. Indeed
+expand its scalar potential in homogeneous harmonics in the open ball.
+The expansion and its derivatives converge locally there, for example
+by expanding the Poisson kernel on a concentric larger sphere. For one
+degree write $H=r^l Y(\theta)$ with vector angular factor $Y$.
+The compatible Helmholtz field is $w=f_l(r)Y/f_l(1)$. Different degrees
+are orthogonal for $a_t$ as well as in $L^2$. This decomposition misses
+no index even for the weak pair space: componentwise angular projections
+converge in $H^1_0$ for $u=w-H$ by Parseval for radial derivatives and
+spherical gradients, and projection of $(-\Delta-t)u=tH$ determines
+each component by uniqueness off the poles. Conversely every finite
+sum is admissible. As $\norm H^2=\norm{Y}_{\Sph^{d-1}}^2/(2l+d)$,
+\eqref{eq:pressurebd} gives
+\begin{equation}\label{eq:ballpr}
+ \frac{Q_{\rm pr}}{\norm{Y}_{\Sph^{d-1}}^2}=
+ -k\frac{J_{\nu_l+1}(k)}{J_{\nu_l}(k)}+\frac{k^2}{2l+d}
+ =-\frac{k^2}{2l+d}\frac{J_{\nu_l+2}(k)}{J_{\nu_l}(k)}.
+\end{equation}
+Here $J_\nu'=\nu J_\nu/k-J_{\nu+1}$ and
+$J_{\nu+2}=2(\nu+1)J_{\nu+1}/k-J_\nu$, immediate from the power series.
+
+Orders $\nu_l$ and $\nu_l+2$ have strictly interlacing zeros with
+the lower order first. Indeed ordered radial eigenvalues increase
+strictly by min--max as the potential increases by a strictly positive
+amount and the finite-energy domain can only shrink. At successive zeros
+of $J_{\nu_l}$ the sign of $J_{\nu_l+2}$ alternates by the two recurrences
+and simplicity of positive zeros. There is therefore at least one zero
+in each intervening gap; strict ordering precludes any extra one by
+counting up to the next lower-order zero. The same argument works for
+order increment one. Thus the positive sign indicator in
+\eqref{eq:ballpr} is $N_l-N_{l+2}$ away from poles. From
+\eqref{eq:exactStokes} we obtain
+\[
+ d D_+-S-B=\sum_{l\ge0}h_{l+1}(N_l-N_{l+2}).
+\]
+Right continuity extends this formula with the \emph{same} endpoints
+to every frequency. Substitution proves \eqref{eq:ballS}. In particular
+\begin{equation}\label{eq:ballgap}
+ D_+-B=\sum_{l\ge0}(h_l-h_{l-1})N_l,\qquad
+ (d-1)D_+-S=\sum_{l\ge0}(h_{l+1}-h_l)N_l+N_1 .
+\end{equation}
+
+\subsection{Three-dimensional toroidal and poloidal verification}
+For $d=3$, $h_l=2l+1$ and $j_l(z)=\sqrt{\pi/(2z)}J_{l+1/2}(z)$.
+For a spherical harmonic $Y$ of degree $l\ge1$ put
+\[
+ T[f]=\nabla\times(x f(r)Y),\qquad P[f]=\nabla\times T[f].
+\]
+Direct spherical differentiation gives
+\[
+ T[f]=-f\,e_r\times\nabla_{\Sph^2}Y,\qquad
+ P[f]=\frac{l(l+1)}r fY e_r+\frac{(rf)'}r\nabla_{\Sph^2}Y .
+\]
+Both commute with the scalar Laplacian in the sense of applying the
+radial Laplacian in degree $l$ to $f$: in $\Delta(x fY)$ the extra
+gradient is killed by curl. The toroidal mode $T[j_l(kr)]$ requires
+$j_l(k)=0$ and has constant pressure. For
+$f=j_l(kr)-j_l(k)r^l$ the poloidal mode $P[f]$ requires $f(1)=f'(1)=0$,
+equivalently $j_{l+1}(k)=0$. Since
+$P[r^l]=(l+1)\nabla(r^lY)$, the pressure in
+$-\Delta u+\nabla p=k^2u$ is $-k^2 j_l(k)(l+1)r^lY$.
+The fields are smooth at zero by the Bessel series. They are independent
+by their radial components and the angular independence of the rotated
+gradients, and have total count
+\[
+ \sum_{l\ge1}(2l+1)(N_l+N_{l+1})=3N_1+\sum_{l\ge2}4l N_l,
+\]
+exactly \eqref{eq:ballS}, proving completeness. The scalar clamped modes
+also include $l=0$. The first Stokes level is the first zero squared of
+$j_1$ with multiplicity three; $D=1$ there by interlacing, so $G_s=-1$.
+In particular nonnegativity at all indices with the mixed endpoints
+would already be false on a smooth three-dimensional ball.
+
+\subsection{Asymptotics without a noncoincidence theorem}
+For $d\ge3$, $h_l-h_{l-1}=h_l^{(d-1)}$ by the generating function.
+Changing the Bessel order by $-1/2$ changes each zero count by at most
+one, by radial comparison and interlacing for increment one (the radial
+form after multiplication by $r^{(d-1)/2}$ has potential
+$(\nu^2-1/4)/r^2$, with the Friedrichs choice at zero; equivalently use
+the radial form in dimension two with potential $\nu^2/r^2$).
+There are only $O(k+1)$ active orders, so
+\[
+ D_+-B=D_{+,\mathbb B^{d-1}}(k^2)+O((1+k)^{d-2}).
+\]
+Shifting the $h_l^{(d-1)}$ weights by one in the second gap of
+\eqref{eq:ballgap} changes it by $O((1+k)^{d-2})$: use telescoping
+of their nonnegative increments and $N_l\le N_0=O(1+k)$ by the radial
+phase argument of Section~\ref{sec:index}. For $d=2$ both gaps equal
+$N_0+N_1=2k/\pi+O(1)$.
+
+To pass to mixed endpoints we need only that the number of orders with
+a zero at the same $k$ is $o(k)$. Fix an integer $M$. For each separation
+$1\le j\le M$, if $J_\nu(k)=0$, the recurrence gives
+$J_{\nu+j}(k)=P_{j-1}(\nu)J_{\nu+1}(k)$ where $P_{j-1}$ is a polynomial
+of degree $j-1$ with leading coefficient $(2/k)^{j-1}$. Hence there are
+at most $j-1$ simultaneous pairs at spacing $j$. In the increasing list
+of vanishing orders at most $O(M^2)$ successive gaps are $\le M$, and
+at most $O((1+k)/M)$ are larger. Let $k\to\infty$ and then $M\to\infty$.
+Each order has weight $O((1+k)^{d-2})$, so $D_+-D=o(k^{d-1})$.
+Ordinary leading Weyl counting on balls (inner Dirichlet and outer
+Neumann cube bracketing, followed by vanishing mesh) now gives
+\begin{equation}\label{eq:asym}
+ G(k^2)\sim G_s(k^2)\sim\frac{|\mathbb B^{d-1}|^2}{(2\pi)^{d-1}} k^{d-1}.
+\end{equation}
+Both $B(k^2)$ and $S(k^2)$ are therefore of order $k^d$. Taking last
+indices of eigenvalue clusters proves sharpness in Theorem~\ref{thm:main}
+and shows that no larger uniform power is possible for the $(d-1)$-copy
+shift either.
+
+\section{A uniform averaged Stokes separation}\label{sec:averaged}
+For $X=D,B,S$ let $R_X(T)=\int_0^T X(t)\dd t$ be the first Riesz mean,
+so one sums $(T-\lambda)_+$ in the relevant spectrum. Write $\rho$ for
+the inradius. The following gives a positive result against $d-1$ copies
+without requiring a pointwise sign assumption.
+
+\begin{theorem}\label{thm:mean}
+In every dimension $d\ge2$,
+\begin{equation}\label{eq:sandwich}
+ (d-1)R_B(T)\le R_S(T)\le (d-1)R_D(T).
+\end{equation}
+For dimensional positive constants, if $\rho\sqrt T\ge C_d$ then
+\begin{equation}\label{eq:mean}
+ c_d P T^{(d+1)/2}\le (d-1)R_D(T)-R_S(T)\le C'_d P T^{(d+1)/2}.
+\end{equation}
+The upper estimate holds without the inradius restriction. Consequently
+for each integer $M\ge C''_d V/\rho^d$ there is a $k\in[M,C'''_d M]$
+such that
+\begin{equation}\label{eq:window}
+ \mu_{k+\lceil a_d' k^{(d-1)/d}\rceil}<\sigma_k.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First use energy one. Let $\Pi$ denote the whole-space orthogonal
+projection onto divergence-free fields, with Fourier multiplier
+$I-\xi\xi^T/|\xi|^2$, and $\Pi_K$ the projection onto the $L^2$ closure
+of the zero extensions of $Y$. Then $\Pi_K\le\Pi$. For each normalized
+scalar Dirichlet eigenfunction $f_i$ (extended by zero),
+$\sum_{a=1}^d\norm{\Pi(f_i e_a)}^2=d-1$ by Plancherel. Expand normalized
+Stokes eigenvectors below one in the vector Dirichlet basis, discard
+nonpositive coefficients $1-\lambda_i$, and apply Bessel's inequality
+to the solenoidal family. This proves
+\begin{equation}\label{eq:leak}
+ (d-1)R_D(1)-R_S(1)\ge
+ \sum_{i,a}(1-\lambda_i)_+\norm{(\Pi-\Pi_K)(f_i e_a)}^2.
+\end{equation}
+
+For the other side let $v_j$ be clamped eigenfunctions below one,
+orthonormal in gradient norm. With
+$J_{ab}v=v_b e_a-v_a e_b$ on vectors, $a<b$, the fields
+$J_{ab}\nabla v_j$ lie in $Y$ and form a Bessel family with bound one.
+Indeed for any zero-extended field $u$, apply Bessel's inequality to
+the gradients in the whole-space gradient subspace after projecting
+$J_{ab}^*u$ to that subspace. Summing the projected norms squared gives
+$\norm{\Pi u}^2$, since
+\[
+ \sum_{a<b}|\xi_a z_b-\xi_b z_a|^2=|\xi|^2|z|^2-|\xi\cdot z|^2.
+\]
+Summing the mass minus energy of this family therefore gives at most
+$R_S(1)$ by spectral expansion. The sum is $(d-1)R_B(1)$ because
+$\sum_{a<b}|J_{ab}z|^2=(d-1)|z|^2$ and $\norm{D^2v}=\norm{\Delta v}$.
+This proves \eqref{eq:sandwich} by dilation.
+
+\paragraph{Quantitative projection loss.}
+Take a fixed large $b$ and assume $\rho\ge2b$. The inner parallel body
+of centers with distance $\ge b$ from the boundary contains the half-size
+homothet about an incenter, hence has surface measure $\gtrsim P$.
+A maximal $3b$-separated set on its boundary has $\gtrsim P/b^{d-1}$
+points by the local area bound in Section~\ref{sec:packets}. Each such
+center $x$ has an inscribed ball of radius $b$ tangent at a support
+with outward normal $\nu$. Choose a fixed nonnegative radial smooth
+function $f$ supported in $\mathbb B^d/2$ of norm one. The fields
+\[
+ g_x(y)=b^{-d/2} f((y-x)/b)\nu
+\]
+are orthonormal. Their free projections have a fixed positive $L^2$ norm
+$\gamma$ in the exterior half-space $(y-x)\cdot\nu>b$. To see it at
+unit scale, let $\Delta U=f$ with radial $U$ smooth at zero. Then
+$\Pi(f\nu)=f\nu-D^2U\,\nu$ by taking divergence and curl, or Fourier
+transform (the Hessian is square integrable). Outside the support
+$U'(r)=c r^{1-d}$ with $c>0$, so the radial second derivative is nonzero
+and the Hessian has no null direction there. Rotation and scaling give
+the assertion. As $\Pi_K g_x$ vanishes outside $K$,
+$\norm{(\Pi-\Pi_K)g_x}\ge\gamma$.
+
+Let $P_0$ project componentwise on the scalar Dirichlet spectrum below
+$1/2$ in $K$. Then $\norm{(I-P_0)g_x}\le\sqrt2\,\norm{\nabla f}/b$.
+Choose $b$ so this is $<\gamma/2$. The right side of \eqref{eq:leak}
+is at least half the squared Hilbert--Schmidt norm of
+$(\Pi-\Pi_K)P_0$, thus at least $\frac12\sum_x
+\norm{(\Pi-\Pi_K)P_0g_x}^2\gtrsim P$. This proves the lower estimate.
+
+\paragraph{Upper bound for the mean deficit.}
+Write $L_{1,d}=(2\pi)^{-d}\int_{|\xi|<1}(1-|\xi|^2)\dd\xi$.
+We show
+\begin{equation}\label{eq:rieszB}
+ R_D(1)\le L_{1,d}V,\qquad R_B(1)\ge L_{1,d}V-C_dP.
+\end{equation}
+The first follows by zero extension and Plancherel on eigenfunctions
+below one, dropping the negative Fourier weights and using Bessel at
+each $\xi$. For the second use dyadic shells $1/(2b)<|\xi|\le1/b$,
+$b=1,2,4,\ldots$, retaining only $b\le\rho$. The omitted bulk integral
+is $O(P)$ since $V/\rho\lesssim P$ by \eqref{eq:box}. For a retained
+shell use $0\le\chi_b\le1$ smooth compactly supported in $K$, one at
+distances $\ge3b$ from the boundary and with first and second derivatives
+bounded by $C/b$ and $C/b^2$. Convolve the indicator of the distance-$2b$
+interior with a smooth probability bump of radius $b/2$. The layer of
+thickness $C b$ has volume $O_d(P b)$ for fixed $C$: use the inner
+homothet of ratio $(1-C b/\rho)_+$ and $V/\rho\lesssim P$.
+Set $v_\xi=(2\pi)^{-d/2}\chi_b(x)e^{\ii x\cdot\xi}/|\xi|$ on the shell
+and zero on omitted shells.
+
+Let $T_0:L^2(\mathbb B^d)\to L^2(K;\C^d)$ synthesize $\nabla v_\xi$.
+Compare with $F$, restriction to $K$ of the same synthesis without
+cutoffs on retained shells, still zero elsewhere. Then $\norm F_{\rm op}\le1$
+by Plancherel. We claim $E=T_0-F$ has trace norm and squared
+Hilbert--Schmidt norm both $O(P)$. On one shell its kernel is supported
+in the layer, bounded uniformly. Cover that layer in $K$ by disjoint
+grid cubes of side $b$ (intersected with $K$); their number is
+$O(P b^{1-d})$. Indeed the full cubes lie within $C_db$ of the boundary,
+and the outer layer has the same volume bound by the containing
+homothet of ratio $1+C_db/\rho$, with $b\le\rho$. Each cube-shell
+block has squared Hilbert--Schmidt norm $O(1)$ by volume. Its trace norm
+is also $O(1)$: after separate unitary rescalings $x=x_0+bX$, $\xi=\zeta/b$,
+the Jacobian factors cancel. The kernel is a sum of bounded separated
+factors times $e^{\ii X\cdot\zeta}$, with $X$ in a unit cube based at
+zero and $1/2<|\zeta|\le1$. The power series in each coordinate gives
+a sum of rank-one kernels with summable products of $L^2$ norms, bounded
+by $C_d\sum_{\alpha\in\mathbb N_0^d}1/\alpha!$. Sum trace norms by the
+triangle inequality and squared Hilbert--Schmidt norms by disjoint kernel
+supports, using $\sum_b b^{1-d}<\infty$ for dyadic $b$.
+
+Consequently $T_0T_0^*-FF^*=FE^*+EF^*+EE^*$ has trace norm $O(P)$.
+Expand the trials in the clamped gradient basis, discarding negative
+weights $1-\Lambda_j$. Since positive weights are at most one and
+$FF^*\le I$, this yields
+\[
+ \int_{|\xi|<1}\big(\norm{\nabla v_\xi}^2-\norm{\Delta v_\xi}^2\big)\dd\xi
+ \le R_B(1)+O(P).
+\]
+On the plateau the integrand per unit volume is
+$(2\pi)^{-d}(1-|\xi|^2)$, and on the layer it is bounded in absolute
+value by $C_d$ since $|\nabla v_\xi|\le C_d$, $|\Delta v_\xi|\le C_d/b$.
+The total layer error is $O(P\sum_b b^{1-d})=O(P)$. This proves
+\eqref{eq:rieszB}, hence \eqref{eq:mean} by the sandwich and dilation.
+
+\paragraph{A window, not every index.}
+Take $0<\eta<1$ fixed so $C'_d\eta^{(d+1)/2}<c_d/2$. Subtract the
+upper bound at $\eta T$ from the lower at $T$. Integration supplies
+a non-eigenvalue $t\in(\eta T,T)$ with $G_s(t)\ge c P T^{(d-1)/2}$.
+For $\rho\sqrt T$ sufficiently large, $S(t)\asymp V T^{d/2}$:
+use $R_S(t)/t\le S(t)\le R_S(2t)/t$ with the sandwich,
+\eqref{eq:rieszB} after dilation, and $P/V\lesssim1/\rho$.
+For $k=S(t)+1$ one has $\sigma_k>t$ and
+$(d-1)D(t)\ge k-1+c P T^{(d-1)/2}$. Use $P\gtrsim V^{(d-1)/d}$
+to absorb the subtraction by one and round up, taking the dimensional
+threshold large. Choosing $V T^{d/2}=C M$ with a sufficiently large
+fixed $C$ makes $M\le k\le C'''_d M$ and proves \eqref{eq:window}.
+\end{proof}
+
+\begin{corollary}[All partial sums]\label{cor:sums}
+For every positive integer $k$,
+\[
+ \sum_{j=1}^k(\sigma_j-\mu_j)>0.
+\]
+For $k\ge C_d V/\rho^d$ this difference is bounded above and below by
+positive dimensional constants times $P(k/V)^{(d+1)/d}$.
+\end{corollary}
+\begin{proof}
+For every $T>\lambda_1$, the right side of \eqref{eq:leak} at energy
+$T$ is strictly positive. In fact $f_1$ may be chosen positive, so its
+Fourier transform at zero does not vanish. The transform of
+$\Pi(f_1 e_a)$ then has different radial limits in different directions
+at zero, by the multiplier formula. It cannot have a continuous
+representative, hence cannot have bounded spatial support. This gives
+strict loss. Also $\sigma_1>\lambda_1$: equality would force a field
+$f_1 v$ with constant nonzero $v$ and $v\cdot\nabla f_1=0$, impossible
+after zero extension and Fourier transformation.
+
+For any ordered discrete spectrum $\eta$ the first $k$ terms sum to
+$\sup_T(kT-R_\eta(T))$, attained at $\eta_k$, by direct summation.
+Thus the claimed difference lies between the mean gaps of
+\eqref{eq:mean} at $\mu_k$ and at $\sigma_k$, respectively. This gives
+strictness when $\mu_k>\lambda_1$, and otherwise use $\sigma_1>\lambda_1$.
+For the quantitative statement, $\mu_k\gtrsim(k/V)^{2/d}$ follows from
+$k\mu_k\le(d-1)R_D(2\mu_k)$ and \eqref{eq:rieszB}. The bound
+$\sigma_k\lesssim(k/V)^{2/d}$ follows from the lower count in the window
+argument for large enough $k\rho^d/V$. Apply \eqref{eq:mean} at these
+levels (its upper bound has no inradius requirement).
+\end{proof}
+
+\begin{corollary}[The collapsing boxes revisited]\label{cor:box}
+On $K_L$ of \eqref{eq:slab}, $m=d-1\ge2$, if $k\to\infty$ and
+$L/k^{1/m}\to\infty$, then
+\[
+ \frac{S(\sigma_k)}{k}\to1,\qquad
+ \frac{D(\sigma_k)}{k}\to\frac1{m-1},\qquad
+ \frac{G_s(\sigma_k)}{k}\to\frac1{m-1}.
+\]
+\end{corollary}
+\begin{proof}
+Write $q=L\sqrt{t-1}$ and $1<t<2$. Embed by periodic extension in
+the base torus of side $L$; the no-slip condition ensures membership
+in $H^1$ and preserves divergence. At $\xi\ne0$ the coupled pair in
+Proposition~\ref{prop:plate} contributes nothing, since
+\[
+ q_{x,t}(v)\ge (4+2x-t)\norm{v'}^2+x(x-t)\norm v^2>0
+\]
+for $v\ne0$, by periodic and Dirichlet Poincar\'e and $x(x-t)\ge-1$.
+The zero mode contributes at most $m$ directions. Thus
+$S(t)\le(m-1)c_m q^m+O(q^{m-1}+1)$, $c_m=|\mathbb B^m|/(2\pi)^m$,
+whereas $D(t)=c_m q^m+O(q^{m-1}+1)$ by the sine lattice.
+Conversely tensoring solenoidal Dirichlet fields on the base with
+$\sin y$ gives $S(t)\ge S_{(0,1)^m}(q^2)\sim(m-1)c_m q^m$ as
+$q\to\infty$, by the leading law obtained from the sandwich by
+difference quotients as detailed below. This works also for strict
+Stokes counts. At $t=\sigma_k$, \eqref{eq:slab} gives $t<2$ eventually,
+and the periodic upper bound forces $q\to\infty$. Squeezing $k$ between
+the strict and inclusive counts proves the assertions.
+\end{proof}
+
+\section{Scope of the conclusions}
+For the full vector comparison the first-order asymptotics are immediate
+from \eqref{eq:rieszB} and the sandwich. Namely, as $\rho\sqrt t\to\infty$,
+\[
+ D(t)\sim B(t)\sim S(t)/(d-1)\sim
+          (2\pi)^{-d}|\mathbb B^d|Vt^{d/2}.
+\]
+Indeed bound the counts between the left and right difference quotients
+of their Riesz means with step $\epsilon t$, pass to the limit at fixed
+$\epsilon$, then let $\epsilon\downarrow0$. Thus $dD-S$ has a volume
+leading term in this regime. The cancellation against $d-1$ copies is
+different. The ball computation has the same leading surface gap for the
+two problems; the slab refutes a universal nonempty-spectrum surface
+bound for Stokes. Neither the signed identity \eqref{eq:exactStokes} nor
+the integrated estimate controls the sign at every high Stokes level.
+In particular this paper does not establish, or disprove, that
+\eqref{eq:window} holds at every sufficiently large $k$ uniformly in $K$
+for $d\ge3$.
+
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\bibitem{BLPS} D. Buoso, P. Luzzini, L. Provenzano and J. Stubbe,
+On the spectral asymptotics for the buckling problem,
+\emph{J. Math. Phys.} \textbf{62} (2021), 121501.
+\bibitem{Kel} J. P. Kelliher, Eigenvalues of the Stokes operator versus
+the Dirichlet Laplacian in the plane, \emph{Pacific J. Math.}
+\textbf{244} (2010), 99--132.
+\bibitem{RT} B. Rummler and G. Th\"ater, The Stokes eigenvalue problem
+on balls and annuli in three dimensions: solutions with poloidal and
+toroidal fields, arXiv:2408.06948 (background only).
+\bibitem{Saf} Y. Safarov, On the comparison of the Dirichlet and Neumann
+counting functions, \emph{Amer. Math. Soc. Transl.} (2) \textbf{225}
+(2008), 191--204.
+\bibitem{wp} P. Wu and Q. Peng, A uniform high-index Dirichlet--buckling
+separation for planar convex domains, Zenodo, DOI 10.5281/zenodo.25326196
+(source of the planar approach, not a proof dependency).
+\bibitem{wp2} P. Wu and Q. Peng, A uniform high-frequency Dirichlet
+deficit and three-dimensional P\'olya bounds on convex bodies, Zenodo,
+DOI 10.5281/zenodo.25327001 (source of geometric ideas, not a proof dependency).
+\end{thebibliography}
+\end{document}

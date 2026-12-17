@@ -1,0 +1,19 @@
+{
+  "title": "Uniform Boundary-Order Separation for Clamped Buckling on Convex Bodies and a Thin-Body Obstruction for No-Slip Stokes",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-18",
+  "license": "mit",
+  "creators": [
+    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"},
+    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"}
+  ],
+  "keywords": [
+    "Dirichlet eigenvalues",
+    "clamped buckling problem",
+    "Stokes eigenvalues",
+    "Payne conjecture",
+    "convex bodies"
+  ]
+}
